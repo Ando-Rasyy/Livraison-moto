@@ -35,6 +35,79 @@ function getZones()
     return mysqli_fetch_all($resultat, MYSQLI_ASSOC);
 }
 
+function getListeJournaliereTournees()
+{
+    $db = dbconnect();
+    $sql = 'SELECT
+                DATE(t.debut) AS jour,
+                m.immatriculation,
+                CONCAT(l.prenom, " ", l.nom) AS livreur,
+                SUM(d.distance_km) AS kilometres,
+                SUM(t.recette) AS recette,
+                SUM(t.carburant) AS carburant
+            FROM tournees AS t
+            INNER JOIN motos AS m ON m.moto_id = t.moto_id
+            INNER JOIN livreurs AS l ON l.livreur_id = t.livreur_id
+            INNER JOIN distances_depot_zone AS d
+                ON d.depot_id = t.depot_id AND d.zone_id = t.zone_id
+            GROUP BY DATE(t.debut), m.moto_id, m.immatriculation,
+                     l.livreur_id, l.prenom, l.nom
+            ORDER BY jour, m.immatriculation, livreur';
+    $resultat = mysqli_query($db, $sql);
+    return mysqli_fetch_all($resultat, MYSQLI_ASSOC);
+}
+
+function getBeneficesParMoto()
+{
+    $db = dbconnect();
+    $sql = 'SELECT
+                m.immatriculation,
+                SUM(t.recette - t.carburant) AS benefice
+            FROM tournees AS t
+            INNER JOIN motos AS m ON m.moto_id = t.moto_id
+            GROUP BY m.moto_id, m.immatriculation
+            ORDER BY benefice DESC';
+    $resultat = mysqli_query($db, $sql);
+    return mysqli_fetch_all($resultat, MYSQLI_ASSOC);
+}
+
+function getBeneficesParJour()
+{
+    $db = dbconnect();
+    $sql = 'SELECT
+                DATE(debut) AS jour,
+                SUM(recette - carburant) AS benefice
+            FROM tournees
+            GROUP BY DATE(debut)
+            ORDER BY jour';
+    $resultat = mysqli_query($db, $sql);
+    return mysqli_fetch_all($resultat, MYSQLI_ASSOC);
+}
+
+function getTourneesPlusRentablesParJour()
+{
+    $db = dbconnect();
+    $sql = 'SELECT
+                t.tournee_id,
+                DATE(t.debut) AS jour,
+                m.immatriculation,
+                CONCAT(l.prenom, " ", l.nom) AS livreur,
+                t.recette,
+                t.carburant,
+                t.recette - t.carburant AS benefice
+            FROM tournees AS t
+            INNER JOIN motos AS m ON m.moto_id = t.moto_id
+            INNER JOIN livreurs AS l ON l.livreur_id = t.livreur_id
+            WHERE t.recette - t.carburant = (
+                SELECT MAX(t2.recette - t2.carburant)
+                FROM tournees AS t2
+                WHERE DATE(t2.debut) = DATE(t.debut)
+            )
+            ORDER BY jour, t.tournee_id';
+    $resultat = mysqli_query($db, $sql);
+    return mysqli_fetch_all($resultat, MYSQLI_ASSOC);
+}
+
 function validerTournee($data)
 {
     $erreurs = [];
