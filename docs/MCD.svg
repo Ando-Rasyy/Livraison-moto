@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title description">
+  <title id="title">MCD — Coopérative de livraison à moto</title>
+  <desc id="description">Modèle conceptuel avec livreurs, motos, dépôts, zones, distances, tournées, pannes et paramètres de salaire historisés.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #172033; }
+      .title { font-size: 26px; font-weight: 700; }
+      .entity-title { font-size: 16px; font-weight: 700; }
+      .field { font-size: 13px; }
+      .edge-label { font-size: 12px; font-weight: 700; fill: #34425a; }
+      .entity { fill: #fff; stroke: #315b91; stroke-width: 2; rx: 9; }
+      .association { fill: #eef4fc; stroke: #315b91; stroke-width: 2; rx: 9; }
+      .edge { stroke: #64748b; stroke-width: 2; fill: none; }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <text class="title" x="600" y="42" text-anchor="middle">MCD — Coopérative de livraison à moto</text>
+
+  <path class="edge" d="M300 177 L426 283" marker-end="url(#arrow)"/>
+  <path class="edge" d="M900 177 L774 283" marker-end="url(#arrow)"/>
+  <path class="edge" d="M1015 215 L1015 240" marker-end="url(#arrow)"/>
+  <path class="edge" d="M1130 157 L1160 157 L1160 677 L1130 677" marker-end="url(#arrow)"/>
+
+  <text class="edge-label" x="340" y="218">0,N — 1,1</text>
+  <text class="edge-label" x="805" y="218">0,N — 1,1</text>
+  <text class="edge-label" x="1025" y="232">0,N — 1,1</text>
+  <text class="edge-label" x="1165" y="420" transform="rotate(90 1165 420)">0,N — 1,1</text>
+
+  <rect class="entity" x="70" y="100" width="230" height="115"/>
+  <text class="entity-title" x="185" y="128" text-anchor="middle">LIVREUR</text>
+  <text class="field" x="90" y="157"># livreur_id</text>
+  <text class="field" x="90" y="181">nom, prenom</text>
+
+  <rect class="entity" x="900" y="100" width="230" height="115"/>
+  <text class="entity-title" x="1015" y="128" text-anchor="middle">MOTO</text>
+  <text class="field" x="920" y="157"># moto_id</text>
+  <text class="field" x="920" y="181">immatriculation, modele</text>
+
+  <rect class="entity" x="70" y="350" width="230" height="115"/>
+  <text class="entity-title" x="185" y="378" text-anchor="middle">DEPOT</text>
+  <text class="field" x="90" y="407"># depot_id</text>
+  <text class="field" x="90" y="431">nom, adresse</text>
+
+  <rect class="entity" x="900" y="365" width="230" height="115"/>
+  <text class="entity-title" x="1015" y="393" text-anchor="middle">ZONE</text>
+  <text class="field" x="920" y="422"># zone_id</text>
+  <text class="field" x="920" y="446">nom</text>
+
+  <rect class="association" x="425" y="255" width="350" height="155"/>
+  <text class="entity-title" x="600" y="284" text-anchor="middle">TOURNEE</text>
+  <text class="field" x="450" y="313"># tournee_id</text>
+  <text class="field" x="450" y="337">debut, fin, recette, carburant</text>
+  <text class="field" x="450" y="361">1 livreur + 1 moto par tournée</text>
+  <text class="field" x="450" y="385">1 couple dépôt–zone (aller-retour)</text>
+
+  <rect class="association" x="425" y="500" width="350" height="95"/>
+  <text class="entity-title" x="600" y="529" text-anchor="middle">DISTANCE_DEPOT_ZONE</text>
+  <text class="field" x="450" y="554"># depot_id, # zone_id</text>
+  <text class="field" x="450" y="577">distance_km</text>
+  <path class="edge" d="M300 407 L425 535"/>
+  <path class="edge" d="M900 422 L775 535"/>
+  <path class="edge" d="M600 410 L600 500"/>
+  <text class="edge-label" x="323" y="465">0,N / 1,1</text>
+  <text class="edge-label" x="800" y="480">0,N / 1,1</text>
+  <text class="edge-label" x="610" y="461">0,N / 1,1</text>
+
+  <rect class="association" x="900" y="240" width="230" height="95"/>
+  <text class="entity-title" x="1015" y="268" text-anchor="middle">PANNE</text>
+  <text class="field" x="920" y="297"># panne_id, date_debut, date_fin</text>
+
+  <rect class="association" x="900" y="620" width="230" height="115"/>
+  <text class="entity-title" x="1015" y="648" text-anchor="middle">PARAMETRES_SALAIRE</text>
+  <text class="field" x="920" y="677"># date_application</text>
+  <text class="field" x="920" y="701">minimum, taux 25 %, taux 8 %</text>
+  <text class="field" x="920" y="723">historisés par moto</text>
+
+  <text class="field" x="600" y="800" text-anchor="middle"># indique un identifiant ; 0,N et 1,1 indiquent les cardinalités</text>
+</svg>
