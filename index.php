@@ -14,7 +14,9 @@ require_once __DIR__ . '/inc/fonction.php';
         <h1>Coopérative de livraison à moto</h1>
         <nav>
             <a class="button" href="pages/saisie_tournee.php">Saisir une tournée</a>
-            <a class="button" href="pages/benefices.php">Voir bénéfices et rentabilité</a>
+            <a class="button" href="pages/saisie_panne.php">Saisir une panne</a>
+            <a class="button" href="pages/motos_disponibles.php">Motos disponibles</a>
+            <a class="button" href="pages/taux_pannes.php">Taux de pannes</a>
         </nav>
     </main>
 </body>
